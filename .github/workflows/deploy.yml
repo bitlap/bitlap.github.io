@@ -3,13 +3,8 @@ on:
   push:
     branches:
       - main
-    # 仅变更发布配置时不重建 Dumi 站点，仍可手动运行整站发布。
-    paths-ignore:
-      - '.github/workflows/*.yml'
-  workflow_dispatch:
 jobs:
   build-and-deploy:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
     - name: Checkout 🛎️
