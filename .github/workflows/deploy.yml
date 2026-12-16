@@ -3,8 +3,14 @@ on:
   push:
     branches:
       - main
+    # 仅变更发布配置时不重建 Dumi 站点，仍可手动运行整站发布。
+    paths-ignore:
+      - '.github/workflows/deploy.yml'
+      - '.github/workflows/motion-privacy.yml'
+  workflow_dispatch:
 jobs:
   build-and-deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
     - name: Checkout 🛎️
@@ -20,4 +26,7 @@ jobs:
       with:
         branch: gh-pages
         folder: docs-dist
+        # 兼容目录由独立任务从 Motion 官网生成。
+        clean-exclude: |
+          motion-privacy/**
         ssh-key: ${{ secrets.DEPLOY_KEY }}
